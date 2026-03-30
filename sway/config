@@ -219,43 +219,13 @@ bindsym $mod+r mode "resize"
 #
 # Status Bar:
 # Read `man 5 sway-bar` for more information about this section.
-# bar {
-#     swaybar_command waybar
-# }
-# bar {
-#     position top
-#     # When the status_command prints a new line to stdout, swaybar updates.
-#     # The default just shows the current date and time.
-#     status_command while date +'%H:%M  %d/%m'; do sleep 60; done
-# 
-# 
-# 
-#     colors {
-#         statusline #ffffff
-#         background #323232
-#         inactive_workspace #32323200 #32323200 #5c5c5c
-#     }
-# }
-# bar {
-#     position top
-#     
-#     status_command ~/.local/bin/sway_status_1.sh
-# 
-# 	font pango:JetBrainsMono Nerd Font Bold 14
-# 
-# 	mode hide
-# 	modifier Mod1
-# 	
-#     colors {
-#         statusline #ffffff
-#         background #323232
-#         inactive_workspace #32323200 #32323200 #5c5c5c
-#     }
-# }
 bar {
 	swaybar_command waybar
 }
-bindsym Insert exec killall -SIGUSR1 waybar
+input "type:keyboard" {
+    xkb_options caps:none
+}
+  bindcode 66 exec killall -SIGUSR1 waybar
 
 include /etc/sway/config.d/*
 
@@ -370,14 +340,4 @@ client.focused_inactive #14181a #14181a #748189 #14181a   #14181a
 client.unfocused        #14181a #14181a #748189 #14181a   #14181a
 client.urgent           #14181a #748189 #14181a #748189   #748189
 
-# class                 border    bground   text    indicator child_border
-# client.focused          #44475a   #44475a   #8be9fd #44475a   #44475a 
-# client.focused_inactive #282a36   #282a36   #6272a4 #282a36   #282a36 
-# client.unfocused        #282a36   #282a36   #6272a4 #282a36   #282a36
-# client.urgent            #ff5555   #ff5555   #ffffff  #ff5555   #ff5555
 
-
-# Biến Caps thành Ctrl
-input "type:keyboard" {
-    xkb_options ctrl:nocaps
-}

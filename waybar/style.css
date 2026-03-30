@@ -30,39 +30,32 @@
 }
 
 /* Tùy biến riêng cho từng icon để trông "Data Science" hơn */
-/* #cpu { color: #8be9fd; }         */
-/* #memory { color: #ff79c6; }      */
-/* #temperature { color: #ffb86c; } */
-/* #battery { color: #50fa7b; }     */
+#cpu { color: #8be9fd; }        
+#memory { color: #ff79c6; }     
+#temperature { color: #ffb86c; }
+#battery { color: #50fa7b; }    
 
- #cpu, #memory, #temperature, #custom-fan {
-    color: #748189; /* Nhóm hiệu năng: màu trầm */
-} 
 
 #clock {
-    color: #aab6bc; /* Màu xanh xám thanh lịch */
+    color: #ffffff; /* Màu xanh xám thanh lịch */
     font-weight: bold;
 }
 
-/* Màu cho tất cả các số workspace chưa được chọn */
 #workspaces button {
     color: #748189;
     background: none;
     padding: 0 5px;
 }
 
-/* Màu cho workspace đang hiển thị (Focused) */
 #workspaces button.focused {
     color: #cfd8dc; /* Màu sáng cho workspace đang dùng */
     background: #3d484e;
 }
 
-/* Màu khi có thông báo hoặc cửa sổ khẩn cấp */
 #workspaces button.urgent {
     color: #ff5555;
 }
 
-/* Thêm network và bluetooth vào danh sách không có nền */
 #network,
 #bluetooth {
     background: none;
