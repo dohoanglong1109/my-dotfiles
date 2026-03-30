@@ -1,0 +1,46 @@
+{
+    "layer": "top",
+    "position": "top",
+    "exclusive": false,
+    "passthrough": false,
+    "modules-left": ["sway/workspaces"],
+    "modules-center": ["clock"],
+    "modules-right": ["cpu", "memory", "temperature", "custom/fan", "battery", "network", "bluetooth"],
+
+    "cpu": { "interval": 7, "format": " {usage}%" },
+
+    "memory": { "interval": 7, "format": " {percentage}% ({used:0.1f})" },
+
+    "temperature": {
+        "thermal-zone": 0, 
+        "critical-threshold": 80,
+        "format": " {temperatureC}°C"
+    },
+
+    "custom/fan": {
+        "exec": "read -r fan < /sys/class/hwmon/hwmon4/fan1_input && echo $fan RPM",
+        "interval": 7
+    },
+
+    "custom/fan": {
+        "exec": "cat /sys/class/hwmon/hwmon4/fan1_input",
+        "format": "󰈐 {} RPM",
+        "interval": 10,
+        "return-type": ""
+    },
+
+    "battery": { "format": "{icon} {capacity}%" },
+
+    "network": {
+        "format-wifi": " {essid} ({signalStrength}%)",
+        "format-ethernet": "󰈀 {ifname}",
+        "format-disconnected": "󰖪 Disconnected",
+        "on-click": "foot -e nmtui"
+    },
+
+    "bluetooth": {
+        "format": " {status}",
+        "format-connected": " ",
+        "on-click": "foot -e bluetoothctl"
+    }
+}

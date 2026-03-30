@@ -1,0 +1,89 @@
+/* Thiết lập chung cho toàn bộ thanh Bar */
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-weight: 800; /* Độ đậm cực cao (Extra Bold) để chữ cực kỳ sắc nét */
+    font-size: 16px;  /* Kích thước giống với swaybar cũ của cậu */
+    border: none;
+    border-radius: 0;
+}
+
+#waybar {
+    /* Màu nền Dracula tối giản, độ trong suốt 0.9 để trông hiện đại */
+    background-color: rgba(40, 42, 54, 0.9); 
+    color: #f8f8f2; /* Màu chữ sáng trắng của Dracula */
+    transition-property: background-color;
+    transition-duration: .5s;
+}
+
+/* Loại bỏ nền cho tất cả các modules */
+#clock,
+#cpu,
+#memory,
+#temperature,
+#custom-fan,
+#battery,
+#workspaces {
+    background: none; /* Xóa bỏ màu nền của từng ô */
+    color: #f8f8f2;
+    padding: 0 10px;  /* Tạo khoảng cách ngang giữa các thông số cho thoáng */
+    margin: 0 2px;
+}
+
+/* Tùy biến riêng cho từng icon để trông "Data Science" hơn */
+#cpu { color: #8be9fd; }         /* Xanh lơ cho CPU */
+#memory { color: #ff79c6; }      /* Hồng cho RAM */
+#temperature { color: #ffb86c; } /* Cam cho nhiệt độ */
+#battery { color: #50fa7b; }     /* Xanh lá cho Pin */
+#clock { color: #bd93f9; }       /* Tím cho đồng hồ ở giữa */
+/* Màu cho tất cả các số workspace chưa được chọn */
+#workspaces button {
+    color: #6272a4; /* Màu xám xanh Dracula */
+    background: none;
+    padding: 0 5px;
+}
+
+/* Màu cho workspace đang hiển thị (Focused) */
+#workspaces button.focused {
+    color: #50fa7b; /* Màu xanh lá Dracula rực rỡ */
+    background: none;
+    border-bottom: 2px solid #50fa7b; /* Thêm gạch chân cho tinh tế */
+}
+
+/* Màu khi có thông báo hoặc cửa sổ khẩn cấp */
+#workspaces button.urgent {
+    color: #ff5555;
+}
+
+/* Thêm network và bluetooth vào danh sách không có nền */
+#network,
+#bluetooth {
+    background: none;
+    padding: 0 10px;
+    margin: 0 2px;
+}
+
+/* --- TÙY CHỈNH RIÊNG CHO WIFI --- */
+#network {
+    color: #f1fa8c; /* Màu Vàng Dracula - Tượng trưng cho sự kết nối năng động */
+}
+
+#network.disconnected {
+    color: #ff5555; /* Màu Đỏ - Cảnh báo ngay lập tức khi mất mạng */
+}
+
+#network.ethernet {
+    color: #50fa7b; /* Màu Xanh lá - Kết nối dây ổn định */
+}
+
+/* --- TÙY CHỈNH RIÊNG CHO BLUETOOTH --- */
+#bluetooth {
+    color: #8be9fd; /* Màu Xanh lơ - Rất hợp tông cho các thiết bị ngoại vi không dây */
+}
+
+#bluetooth.connected {
+    color: #50fa7b; /* Chuyển sang Xanh lá khi đã kết nối với tai nghe/chuột */
+}
+
+#bluetooth.off, #bluetooth.disabled {
+    color: #6272a4; /* Màu Xám Comment - Ẩn bớt đi khi không dùng cho "Clean" */
+}
