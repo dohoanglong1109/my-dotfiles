@@ -4,9 +4,9 @@
     "exclusive": false,
     "passthrough": false,
 
-    "modules-left": ["sway/workspaces"],
-    "modules-center": ["clock"],
-    "modules-right": ["cpu", "memory", "temperature", "custom/fan", "battery", "network", "bluetooth"],
+    "modules-center": ["sway/workspaces"],
+    "modules-right": ["network", "bluetooth", "clock"],
+    "modules-left": ["cpu", "memory", "temperature", "custom/fan", "battery"],
 
     "cpu": { "interval": 7, "format": " {usage}%" },
 
