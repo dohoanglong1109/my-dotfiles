@@ -292,12 +292,6 @@ include /etc/sway/config.d/*
   bindsym Print exec 'grim -g "$(slurp)" - | tee ~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy'
 
 # Lockscreen
-	set $lock_img /home/dhlong/Pictures/Wallpaper/sway/1_blur.png
-	
-	exec swayidle -w \
-	    timeout 5 'if pgrep -x swaylock; then swaymsg "output * dpms off"; fi' resume 'swaymsg "output * dpms on"' \
-	    before-sleep 'swaylock -f -i $lock_img -s fill'
-
 # Định nghĩa lại đường dẫn ảnh khóa
   set $lock_path ~/.config/sway/current_lock
 
@@ -361,25 +355,27 @@ input "1267:12584:ASUE1301:00_04F3:3128_Touchpad" {
 	exec wl-paste -t text --watch clipman store --no-persist
 	bindsym $mod+v exec clipman pick -t wofi
 
-# class                 border    bground   text    indicator child_border
-client.focused          #44475a   #44475a   #8be9fd #44475a   #44475a 
-client.focused_inactive #282a36   #282a36   #6272a4 #282a36   #282a36 
-client.unfocused        #282a36   #282a36   #6272a4 #282a36   #282a36
-# client.urgent            #ff5555   #ff5555   #ffffff  #ff5555   #ff5555
-
 # Sway title bar
 # --- 1. ĐỊNH NGHĨA FONT (NERD FONT) ---
 # Dùng pango để hỗ trợ tốt nhất cho các icon của Nerd Font
-# Size 9-10 thường là "điểm ngọt" trên màn hình laptop
-font pango:JetBrainsMono Nerd Font Semi-Bold 14
+font pango:JetBrainsMono Nerd Font Semi-Bold 12
 
 # --- 2. TỐI ƯU THANH TIÊU ĐỀ (TABS) ---
 title_align center
-# titlebar_border_thickness 1
 titlebar_border_thickness 0
-# Giữ vertical padding = 1 để thanh Tab không bị quá cao (lãng phí pixel)
-# titlebar_padding 1 1
-titlebar_padding 5 0
+titlebar_padding 0
+
+client.focused          #14181a #3d484e #cfd4d6 #aab6bc   #3d484e
+client.focused_inactive #14181a #14181a #748189 #14181a   #14181a
+client.unfocused        #14181a #14181a #748189 #14181a   #14181a
+client.urgent           #14181a #748189 #14181a #748189   #748189
+
+# class                 border    bground   text    indicator child_border
+# client.focused          #44475a   #44475a   #8be9fd #44475a   #44475a 
+# client.focused_inactive #282a36   #282a36   #6272a4 #282a36   #282a36 
+# client.unfocused        #282a36   #282a36   #6272a4 #282a36   #282a36
+# client.urgent            #ff5555   #ff5555   #ffffff  #ff5555   #ff5555
+
 
 # Biến Caps thành Ctrl
 input "type:keyboard" {

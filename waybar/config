@@ -3,6 +3,7 @@
     "position": "top",
     "exclusive": false,
     "passthrough": false,
+
     "modules-left": ["sway/workspaces"],
     "modules-center": ["clock"],
     "modules-right": ["cpu", "memory", "temperature", "custom/fan", "battery", "network", "bluetooth"],

@@ -1,0 +1,15 @@
+# 1. Bỏ qua tất cả mọi thứ trong .config
+/*
+
+# 2. NHƯNG đừng bỏ qua file .gitignore này
+!.gitignore
+
+# 3. NHƯNG đừng bỏ qua các thư mục cụ thể sau
+!sway/
+!waybar/
+!foot/
+!yazi/
+!nvim/
+
+# 4. Nếu bạn muốn giữ cấu hình mamba (thường nằm ở ngoài nhưng đề phòng)
+!environment.yml
