@@ -226,6 +226,7 @@ input "type:keyboard" {
     xkb_options caps:none
 }
   bindcode 66 exec killall -SIGUSR1 waybar
+  bindsym Insert exec killall -SIGUSR1 waybar
 
 include /etc/sway/config.d/*
 
@@ -283,6 +284,10 @@ include /etc/sway/config.d/*
 
 bindsym $mod+q kill			# = alt + F4
 bindsym $mod+e exec 'foot -e yazi'
+
+bindsym $mod+Next   workspace next
+bindsym $mod+Prior  workspace prev
+bindsym $mod+Tab    workspace back_and_forth
 # ----------------
 
 # 1. Cập nhật biến môi trường 
