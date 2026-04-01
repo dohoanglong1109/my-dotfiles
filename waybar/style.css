@@ -1,90 +1,50 @@
-/* Thiết lập chung cho toàn bộ thanh Bar */
 * {
     font-family: "JetBrainsMono Nerd Font";
-    font-weight: 800; /* Độ đậm cực cao (Extra Bold) để chữ cực kỳ sắc nét */
-    font-size: 16px;  /* Kích thước giống với swaybar cũ của cậu */
+    font-weight: 800;
+    font-size: 16px;
     border: none;
     border-radius: 0;
 }
 
-#waybar {
-    /* Màu nền Dracula tối giản, độ trong suốt 0.9 để trông hiện đại */
-    background-color: rgba(20, 24, 26, 0.9); 
-    color: #f8f8f2; /* Màu chữ sáng trắng của Dracula */
+window#waybar {
+    background-color: white;
+  /* background-color: rgba(20, 24, 26, 0.9);  */
+    color: #f8f8f2;
     transition-property: background-color;
     transition-duration: .5s;
 }
 
-/* Loại bỏ nền cho tất cả các modules */
-#clock,
-#cpu,
-#memory,
-#temperature,
-#custom-fan,
-#battery,
-#workspaces {
-    background: none; /* Xóa bỏ màu nền của từng ô */
-    color: #f8f8f2;
-    padding: 0 10px;  /* Tạo khoảng cách ngang giữa các thông số cho thoáng */
-    margin: 0 2px;
-}
-
-/* Tùy biến riêng cho từng icon để trông "Data Science" hơn */
-#cpu { color: #8be9fd; }        
-#memory { color: #ff79c6; }     
-#temperature { color: #ffb86c; }
-#battery { color: #50fa7b; }    
-
-
-#clock {
-    color: #ffffff; /* Màu xanh xám thanh lịch */
-    font-weight: bold;
-}
-
 #workspaces button {
     color: #748189;
-    background: none;
-    padding: 0 5px;
+    /* padding: 9px; */
 }
 
 #workspaces button.focused {
-    color: #cfd8dc; /* Màu sáng cho workspace đang dùng */
-    background: #3d484e;
+    color: #cfd8dc;
 }
 
-#workspaces button.urgent {
-    color: #ff5555;
+
+.module {
+  background-color: green;
+  margin: 2px;
 }
 
-#network,
-#bluetooth {
-    background: none;
-    padding: 0 10px;
-    margin: 0 2px;
-}
+/* #clock { */
+/*     color: #ffffff;  */
+/*     font-weight: bold; */
+/*     background-color: blue; */
+/* } */
 
-/* --- TÙY CHỈNH RIÊNG CHO WIFI --- */
-#network {
-    color: #f1fa8c; /* Màu Vàng Dracula - Tượng trưng cho sự kết nối năng động */
-}
-
-#network.disconnected {
-    color: #ff5555; /* Màu Đỏ - Cảnh báo ngay lập tức khi mất mạng */
-}
-
-#network.ethernet {
-    color: #50fa7b; /* Màu Xanh lá - Kết nối dây ổn định */
-}
-
-/* --- TÙY CHỈNH RIÊNG CHO BLUETOOTH --- */
-#bluetooth {
-    color: #8be9fd; /* Màu Xanh lơ - Rất hợp tông cho các thiết bị ngoại vi không dây */
-}
-
-#bluetooth.connected {
-    color: #50fa7b; /* Chuyển sang Xanh lá khi đã kết nối với tai nghe/chuột */
-}
-
-#bluetooth.off, #bluetooth.disabled {
-    color: #6272a4; /* Màu Xám Comment - Ẩn bớt đi khi không dùng cho "Clean" */
-}
+/* #network { */
+/*   background-color: green; */
+/* } */
+/**/
+/**/
+/* #bluetooth { */
+/*   background-color: green; */
+/* } */
+/**/
+/**/
+/* #battery { */
+/*   background-color: blue; */
+/* } */
