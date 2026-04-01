@@ -6,17 +6,18 @@
     "gtk-layer-shell": true,
 
     "width": 52,
-    "margin-left": 0,
-    "margin-right": 0,
-    "margin-top": 0,
-    "margin-bottom": 0,
 
-    "modules-left": ["clock"],
-    "modules-center": ["sway/workspaces"],
+    "margin-right": 10, // Cách mép phải 10px để nó "bay"
+    "margin-top": 10,   // Cách trên 10px
+    "margin-bottom": 10, // Cách dưới 10px
+
+    "modules-center": ["clock"],
+    "modules-left": ["sway/workspaces"],
     "modules-right": [
-                    "battery", 
+                     
                     "bluetooth", 
-                    "network"],
+                    "network",
+                    "custom/power"],
 
     // "modules-left": ["cpu", "memory", "temperature", "custom/fan", "battery"],
 
@@ -48,11 +49,6 @@
         "thermal-zone": 0, 
         "critical-threshold": 80,
         "format": " {temperatureC}"
-    },
-
-    "custom/fan": {
-        "exec": "read -r fan < /sys/class/hwmon/hwmon4/fan1_input && echo $fan RPM",
-        "interval": 7
     },
 
     "custom/fan": {

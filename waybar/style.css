@@ -1,3 +1,5 @@
+@import url("colors-waybar.css");
+
 * {
     font-family: "JetBrainsMono Nerd Font";
     font-weight: 800;
@@ -7,16 +9,21 @@
 }
 
 window#waybar {
-    background-color: white;
-  /* background-color: rgba(20, 24, 26, 0.9);  */
-    color: #f8f8f2;
-    transition-property: background-color;
-    transition-duration: .5s;
+    /* background-color: white; */
+    /* background-color: rgba(20, 24, 26, 0.9); */
+    /* color: #f8f8f2; */
+    /* transition-property: background-color; */
+    /* transition-duration: .5s; */
+
+    background-color: #15191b;
+    padding: 0;
+    margin: 0;
+    border: 2px solid white;
+    border-radius: 0;
 }
 
 #workspaces button {
     color: #748189;
-    /* padding: 9px; */
 }
 
 #workspaces button.focused {
@@ -24,27 +31,32 @@ window#waybar {
 }
 
 
+/* .module { */
+/*   background-color: green; */
+/*   margin: 2px; */
+/* } */
+
 .module {
-  background-color: green;
-  margin: 2px;
+    color: white;
+    background-color: rgba(255, 255, 255, 0.07);
+    border: 0px;
+    border-radius: 6px;
+    margin: 6px;
 }
 
-/* #clock { */
-/*     color: #ffffff;  */
-/*     font-weight: bold; */
-/*     background-color: blue; */
-/* } */
+#clock {
+    font-weight: bold;
+    padding: 4px;
+}
 
-/* #network { */
-/*   background-color: green; */
-/* } */
-/**/
-/**/
-/* #bluetooth { */
-/*   background-color: green; */
-/* } */
-/**/
-/**/
-/* #battery { */
-/*   background-color: blue; */
-/* } */
+#network {
+    
+}
+
+
+#bluetooth {
+}
+
+
+#battery {
+}
