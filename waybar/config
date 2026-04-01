@@ -1,29 +1,34 @@
 {
     "layer": "top",
     "position": "right",
-    "exclusive": false,
+    "exclusive": true,
     "passthrough": false,
     "gtk-layer-shell": true,
-
-    "width": 52,
-
-    "margin-right": 10, // Cách mép phải 10px để nó "bay"
-    "margin-top": 10,   // Cách trên 10px
-    "margin-bottom": 10, // Cách dưới 10px
 
     "modules-center": ["clock"],
     "modules-left": ["sway/workspaces"],
     "modules-right": [
-                     
-                    "bluetooth", 
-                    "network",
-                    "custom/power"],
+        "pulseaudio",   
+        "bluetooth",
+        "network",
+        "battery",
+        "custom/debian-power" 
+    ],
 
     // "modules-left": ["cpu", "memory", "temperature", "custom/fan", "battery"],
 
     "clock": {
-        "format":  "{:%d\n%m\n──\n%H\n%M}", 
+        "format":  "󰣆\n{:%d\n%m\n──\n󰥔\n%H\n%M}", 
         "tooltip": false
+    },
+
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "",
+        "format-icons": {
+            "default": ["", "", ""]
+        },
+        "on-click": "pavucontrol" // Mở bảng điều khiển âm thanh
     },
 
     "battery": { "format": "{icon} {capacity}%" },
@@ -39,6 +44,12 @@
         "format": "|",
         "format-connected": "|",
         "on-click": "foot -e bluetoothctl"
+    },
+    
+    "custom/debian-power": {
+        "format": "", // Icon Debian (Cần cài Nerd Font)
+        "tooltip": false,
+        //"on-click": "swaynag -t warning -m 'Hệ thống Debian i3 - Bạn muốn làm gì?' -b 'Tắt máy' 'shutdown now' -b 'Khởi động lại' 'reboot'"
     },
 
     "cpu": { "interval": 7, "format": " {usage}%" },

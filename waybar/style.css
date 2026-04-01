@@ -18,7 +18,7 @@ window#waybar {
     background-color: #15191b;
     padding: 0;
     margin: 0;
-    border: 2px solid white;
+    border: 0px solid white;
     border-radius: 0;
 }
 
@@ -27,14 +27,8 @@ window#waybar {
 }
 
 #workspaces button.focused {
-    color: #cfd8dc;
+    color: white;
 }
-
-
-/* .module { */
-/*   background-color: green; */
-/*   margin: 2px; */
-/* } */
 
 .module {
     color: white;
