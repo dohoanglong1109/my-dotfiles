@@ -1,68 +1,52 @@
 {
     "layer": "top",
-    "position": "bottom",
+    "position": "right",
     "exclusive": false,
-    "passthrough": false,
-    "spacing": 4,
-    "gtk-layer-shell": true,
+    "width": 56,
+    //"spacing": 4,
     
-    "modules-center": ["clock"],
-    "modules-left": ["sway/workspaces"],
-    "modules-right": [
-        "pulseaudio",   
-        "bluetooth",
-        "network",
-        "battery"
-    ],
 
-    // "modules-left": ["cpu", "memory", "temperature", "custom/fan", "battery"],
+    "modules-left": ["sway/workspaces"],
+    "modules-center": ["clock"],
+    "modules-right": ["pulseaudio", "backlight", "network", "battery"],
 
     "clock": {
-        "format": "{:%d/%m | %H:%M}",
-        "tooltip-format": "<tt><small>{calendar}</small></tt>"
+        "format":  "{:%d\n%m\n──\n%H\n%M}", 
+        "tooltip": false
+    },
+    
+    "backlight": {
+        "format": "{icon}\n{percent}",
+        "format-icons": ["󰃞", "󰃟", "󰃠"],
+    },
+
+    "network": {
+        "format-wifi": "   ",
+        //"format-plugged": "",
+        "format-ethernet": "󰈀",
+        "format-linked": "󰈁",
+        "format-disconnected": " !",
+        "tooltip-format": "{essid} ({signalStrength}%) | {ipaddr}",
+        "on-click": "nm-connection-editor" 
     },
 
     "pulseaudio": {
-        "format": "{icon} {volume}%",
-        "format-muted": "",
+        "format": "{icon}\n{volume}",
         "format-icons": {
-            "default": ["", "", ""]
+            "default": ["󰝚"]
         },
-        "on-click": "pavucontrol" // Mở bảng điều khiển âm thanh
+        "on-click": "pavucontrol",
+        "tooltip-format": "Âm lượng: {volume}%"
     },
 
     "battery": {
-        "format": "{icon} {capacity}%",
-        "format-icons": ["", "", "", "", ""],
-        "min-length": 6 // Ép module có độ dài tối thiểu để tránh bị nhảy khi số thay đổi
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon}\n{capacity}",
+        "format-charging": "󱐋", // Icon tia sét khi sạc
+        "format-icons": [""],
+        "tooltip-format": "{capacity}%"
     },
-    "network": {
-        "format-wifi": " ",
-        "format-ethernet": "󰈀 ",
-        "format-disconnected": "󰌙 ",
-        "on-click": "foot -e nmtui"
-    },
-
-    "bluetooth": {
-        "format": " ",
-        "format-connected": " ",
-        "on-click": "foot -e bluetoothctl"
-    },
-    
-    "cpu": { "interval": 7, "format": " {usage}%" },
-
-    "memory": { "interval": 7, "format": " {percentage}%" },
-
-    "temperature": {
-        "thermal-zone": 0, 
-        "critical-threshold": 80,
-        "format": " {temperatureC}"
-    },
-
-    "custom/fan": {
-        "exec": "cat /sys/class/hwmon/hwmon4/fan1_input",
-        "format": "󰈐 {}",
-        "interval": 10,
-        "return-type": ""
-    }, 
 }

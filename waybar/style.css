@@ -3,52 +3,21 @@
 * {
     font-family: "JetBrainsMono Nerd Font";
     font-weight: 800;
-    font-size: 16px;
-    border: none;
-    border-radius: 0;
+    font-size: 20px;
+    color: white;
 }
 
 window#waybar {
-    /* background-color: white; */
-    /* background-color: rgba(20, 24, 26, 0.9); */
-    /* color: #f8f8f2; */
-    /* transition-property: background-color; */
-    /* transition-duration: .5s; */
-
-    background-color: #15191b;
-    padding: 0;
-    margin: 0;
+    background-color: alpha(@color0, 0.7);
     border: 0px solid white;
-    border-radius: 0;
-}
-
-#workspaces button {
-    color: #748189;
-}
-
-#workspaces button.focused {
-    color: white;
 }
 
 .module {
-    color: white;
-    /* background-color: rgba(255, 255, 255, 1); */
-    border: 0px;
-    /* border-radius: 6px; */
-    /* margin: 6px; */
-
-}
-
-#clock {
+    background-color: rgba(255, 255, 255, 0.07);
+    border-radius: 8px;
+    margin: 3px;
+    padding: 6px 0px;
 }
 
 #network {
-}
-
-
-#bluetooth {
-}
-
-
-#battery {
 }
