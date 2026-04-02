@@ -1,17 +1,17 @@
 {
     "layer": "top",
     "position": "right",
-    "exclusive": false,
-    "width": 56,
+    "exclusive": true,
+    "width": 54,
     //"spacing": 4,
     
 
     "modules-left": ["sway/workspaces"],
     "modules-center": ["clock"],
-    "modules-right": ["pulseaudio", "backlight", "network", "battery"],
+    "modules-right": ["bluetooth", "pulseaudio", "backlight", "network", "battery"],
 
     "clock": {
-        "format":  "{:%d\n%m\n──\n%H\n%M}", 
+        "format":  "󱑂\n{:%H\n%M\n──\n%d\n%m}", 
         "tooltip": false
     },
     
@@ -36,7 +36,6 @@
             "default": ["󰝚"]
         },
         "on-click": "pavucontrol",
-        "tooltip-format": "Âm lượng: {volume}%"
     },
 
     "battery": {
@@ -49,4 +48,12 @@
         "format-icons": [""],
         "tooltip-format": "{capacity}%"
     },
+
+    "bluetooth": {
+        "format": "\nIdl", 
+        "format-disabled": "\nx", // Khi tắt Bluetooth
+        "format-connected": "\n{device_battery_percentage}",
+        "on-click": "blueman-manager",
+        "on-click-right": "rfkill toggle bluetooth" 
+    }
 }
