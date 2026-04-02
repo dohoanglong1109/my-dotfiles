@@ -226,7 +226,8 @@ input "type:keyboard" {
     xkb_options caps:none
 }
   bindcode 66 exec killall -SIGUSR1 waybar
-  bindsym Insert exec killall -SIGUSR1 waybar
+
+  bindsym Insert exec ~/.local/bin/sys-status.sh
 
 include /etc/sway/config.d/*
 
@@ -288,6 +289,7 @@ bindsym $mod+e exec 'foot -e yazi'
 bindsym $mod+Next   workspace next
 bindsym $mod+Prior  workspace prev
 bindsym $mod+Tab    workspace back_and_forth
+bindsym Mod1+Tab    focus right
 # ----------------
 
 # 1. Cập nhật biến môi trường 
@@ -333,7 +335,7 @@ input "1267:12584:ASUE1301:00_04F3:3128_Touchpad" {
 # Sway title bar
 # --- 1. ĐỊNH NGHĨA FONT (NERD FONT) ---
 # Dùng pango để hỗ trợ tốt nhất cho các icon của Nerd Font
-font pango:JetBrainsMono Nerd Font Semi-Bold 12
+font pango:JetBrainsMono Nerd Font Semi-Bold 10
 
 # --- 2. TỐI ƯU THANH TIÊU ĐỀ (TABS) ---
 title_align center

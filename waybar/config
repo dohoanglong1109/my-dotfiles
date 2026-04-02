@@ -1,25 +1,25 @@
 {
     "layer": "top",
-    "position": "right",
-    "exclusive": true,
+    "position": "bottom",
+    "exclusive": false,
     "passthrough": false,
+    "spacing": 4,
     "gtk-layer-shell": true,
-
+    
     "modules-center": ["clock"],
     "modules-left": ["sway/workspaces"],
     "modules-right": [
         "pulseaudio",   
         "bluetooth",
         "network",
-        "battery",
-        "custom/debian-power" 
+        "battery"
     ],
 
     // "modules-left": ["cpu", "memory", "temperature", "custom/fan", "battery"],
 
     "clock": {
-        "format":  "󰣆\n{:%d\n%m\n──\n󰥔\n%H\n%M}", 
-        "tooltip": false
+        "format": "{:%d/%m | %H:%M}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>"
     },
 
     "pulseaudio": {
@@ -31,8 +31,11 @@
         "on-click": "pavucontrol" // Mở bảng điều khiển âm thanh
     },
 
-    "battery": { "format": "{icon} {capacity}%" },
-
+    "battery": {
+        "format": "{icon} {capacity}%",
+        "format-icons": ["", "", "", "", ""],
+        "min-length": 6 // Ép module có độ dài tối thiểu để tránh bị nhảy khi số thay đổi
+    },
     "network": {
         "format-wifi": " ",
         "format-ethernet": "󰈀 ",
@@ -41,17 +44,11 @@
     },
 
     "bluetooth": {
-        "format": "|",
-        "format-connected": "|",
+        "format": " ",
+        "format-connected": " ",
         "on-click": "foot -e bluetoothctl"
     },
     
-    "custom/debian-power": {
-        "format": "", // Icon Debian (Cần cài Nerd Font)
-        "tooltip": false,
-        //"on-click": "swaynag -t warning -m 'Hệ thống Debian i3 - Bạn muốn làm gì?' -b 'Tắt máy' 'shutdown now' -b 'Khởi động lại' 'reboot'"
-    },
-
     "cpu": { "interval": 7, "format": " {usage}%" },
 
     "memory": { "interval": 7, "format": " {percentage}%" },
