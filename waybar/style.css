@@ -1,23 +1,25 @@
-@import url("colors-waybar.css");
-
 * {
     font-family: "JetBrainsMono Nerd Font";
     font-weight: 800;
-    font-size: 20px;
+    font-size: 18px;
     color: white;
 }
 
 window#waybar {
-    background-color: alpha(@color0, 0.7);
+    /* background-color: alpha(#11170a, 0.7); */
+    background-color: #000000;
     border-left: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .module {
     background-color: rgba(255, 255, 255, 0.1);
     border-radius: 10px;
-    margin: 4px 2px 4px 4px;
+    margin: 4px 1px 4px 8px;
     padding: 6px 0px;
     letter-spacing: -1px;
+}
+
+#workspaces {
 }
 
 #workspaces button {

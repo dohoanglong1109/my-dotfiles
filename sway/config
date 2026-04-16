@@ -225,9 +225,8 @@ bar {
 input "type:keyboard" {
     xkb_options caps:none
 }
-  bindcode 66 exec killall -SIGUSR1 waybar
-
-  bindsym Insert exec ~/.local/bin/sys-status.sh
+    bindcode 66 exec killall -SIGUSR1 waybar
+    bindsym Insert exec ~/.local/bin/sys-status.sh
 
 include /etc/sway/config.d/*
 
@@ -330,7 +329,7 @@ input "1267:12584:ASUE1301:00_04F3:3128_Touchpad" {
 
 # Clipboard
 	exec wl-paste -t text --watch clipman store --no-persist
-	bindsym $mod+v exec clipman pick -t wofi
+    # bindsym $mod+v exec clipman pick --tool=fuzzel --tool-args="--dmenu"
 
 # Sway title bar
 # --- 1. ĐỊNH NGHĨA FONT (NERD FONT) ---
@@ -350,3 +349,20 @@ client.urgent           #14181a #748189 #14181a #748189   #748189
 default_border none
 titlebar_border_thickness 0
 smart_borders on
+
+### Cấu hình màn hình MSI (Bên trái - Chính)
+output HDMI-A-1 {
+    mode 1920x1080@84.905Hz
+    pos 0 0
+    adaptive_sync on
+}
+
+### Cấu hình màn hình Laptop (Bên phải - Phụ)
+# Mặc định mình sẽ disable để máy mát nhất khi bạn dùng màn rời
+output eDP-1 {
+    mode 1920x1080@60Hz
+    pos 1920 0
+    # status disable 
+}
+
+bindsym $mod+p output eDP-1 toggle
