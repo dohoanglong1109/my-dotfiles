@@ -1,0 +1,39 @@
+# ==============================================================================
+# DEFINITION OF OPENERS (ĐỊNH NGHĨA CÁC CÔNG CỤ MỞ FILE)
+# ==============================================================================
+[opener]
+# Mở bằng Neovim, đóng băng Yazi để nhường chỗ (block = true)
+edit = [
+    { run = 'nvim "$@"', block = true, desc = "Neovim" }
+]
+
+# Mở PDF bằng Zathura, tách tiến trình chạy nền độc lập (orphan = true)
+pdf = [
+    { run = 'zathura "$@"', orphan = true, desc = "Zathura PDF Reader" }
+]
+
+# Mở ảnh bằng imv hoặc swayimg (2 công cụ xem ảnh chuẩn siêu nhẹ trên Sway/Wayland)
+image = [
+    { run = 'imv "$@"', orphan = true, desc = "IMV Image Viewer" }
+]
+
+# ==============================================================================
+# OPEN RULES PREPEND (CÀI ĐẶT LUẬT ƯU TIÊN KHI ẤN ENTER)
+# ==============================================================================
+[open]
+prepend_rules = [
+    # 1. Toàn bộ các file văn bản và file code -> Ép mở bằng Neovim
+    { mime = "text/*", use = "edit" },
+    { url = "*.json", use = "edit" },
+    { url = "*.toml", use = "edit" },
+    { url = "*.md", use = "edit" },
+    { url = "*.py", use = "edit" },
+    { url = "*.sh", use = "edit" },
+
+    # 2. File tài liệu PDF -> Mở bằng Zathura
+    { mime = "application/pdf", use = "pdf" },
+    { url = "*.pdf", use = "pdf" },
+
+    # 3. File hình ảnh -> Mở bằng công cụ xem ảnh Wayland
+    { mime = "image/*", use = "image" }
+]
