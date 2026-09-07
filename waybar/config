@@ -64,9 +64,9 @@
             "interval": 60
         },
         "backlight": { "format": "{icon}\n{percent}", "format-icons": ["󰃞", "󰃟", "󰃠"] },
-        "network": { "format-wifi": "   ", "format-disconnected": " !" },
+        "network": { "format-wifi": "   ", "format-disconnected": " !", "on-click": "foot -e nmtui"},
         "pulseaudio": { "format": "{icon}\n{volume}", "format-icons": { "default": ["󰝚"] } },
         "battery": { "format": "{icon}\n{capacity}", "format-charging": "󱐋\n{capacity}", "format-icons": [""] },
-        "bluetooth": { "format": "" }
+        "bluetooth": { "format": "", "on-click": "blueman-manager" }
     }
 ]

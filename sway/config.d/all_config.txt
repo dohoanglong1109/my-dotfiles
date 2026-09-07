@@ -1,0 +1,277 @@
+=== FILE: 00-vars.conf ===
+# Logo key (Mod4 = Windows key)
+set $mod Mod4 
+
+# Hướng di chuyển kiểu Vim
+set $left h
+set $down j
+set $up k
+set $right l
+
+# Ứng dụng mặc định
+set $term foot
+set $lock_path ~/.config/sway/current_lock 
+
+# Biến môi trường cho Wayland/GNOME
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway DISPLAY 
+exec systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP DISPLAY 
+
+
+=== FILE: 01-inputs.conf ===
+# Cấu hình bàn phím (Tắt Caps Lock)
+input "type:keyboard" {
+    xkb_layout "custom"
+    xkb_variant "esc_grave"
+    xkb_options "caps:escape"
+}
+
+# Cấu hình Touchpad chi tiết
+input "1267:12584:ASUE1301:00_04F3:3128_Touchpad" {
+    tap enabled              # Chạm để click
+    natural_scroll enabled   # Cuộn tự nhiên
+    dwt enabled              # Tắt khi đang gõ (Disable While Typing)
+    middle_emulation enabled # Giả lập chuột giữa
+    pointer_accel 0.3        # Tốc độ con trỏ
+}
+
+
+=== FILE: 02-outputs.conf ===
+# Hình nền
+output * bg ~/.config/sway/current_wp fill
+
+# Màn hình MSI (Chính - HDMI)
+output HDMI-A-1 {
+    mode 1920x1080@60Hz
+    pos 0 0
+    adaptive_sync on
+}
+
+# Màn hình Laptop (Phụ - eDP-1)
+output eDP-1 {
+    mode 1920x1080@60Hz
+    pos 1920 0
+    # status disable 
+}
+
+
+=== FILE: 03-bindings.conf ===
+# ==============================================================================
+# 1. CORE & SYSTEM CONTROL
+# ==============================================================================
+bindsym $mod+Return             exec $term
+bindsym $mod+q                  kill
+bindsym $mod+d                  exec rofi -show drun -show-icons
+bindsym $mod+Shift+c            reload
+bindsym $mod+Shift+e            exec swaynag -t warning -m 'Do you really want to exit sway?' -B 'Yes, exit sway' 'swaymsg exit'
+bindsym $mod+Escape             exec ~/.config/sway/powermenu.sh
+bindsym $mod+Shift+Escape       exec loginctl lock-session
+
+# Khóa phím điều hướng mũi tên để ép cơ chế cơ tay Vim
+bindsym $mod+Left               nop
+bindsym $mod+Down               nop
+bindsym $mod+Up                 nop
+bindsym $mod+Right              nop
+bindsym $mod+Shift+Left         nop
+bindsym $mod+Shift+Down         nop
+bindsym $mod+Shift+Up           nop
+bindsym $mod+Shift+Right        nop
+
+# ==============================================================================
+# 2. NAVIGATION & CONTAINER HIERARCHY
+# ==============================================================================
+# Di chuyển Focus (Vim keys)
+bindsym $mod+$left              focus left
+bindsym $mod+$down              focus down
+bindsym $mod+$up                focus up
+bindsym $mod+$right             focus right
+
+# Di chuyển Cửa sổ
+bindsym $mod+Shift+$left        move left
+bindsym $mod+Shift+$down        move down
+bindsym $mod+Shift+$up          move up
+bindsym $mod+Shift+$right       move right
+
+# Điều hướng Cây & Workspace
+bindsym $mod+Tab                workspace back_and_forth
+bindsym Mod1+Tab                focus right
+bindsym Mod1+Shift+Tab          focus left
+
+# Phân cấp Cha - Con
+bindsym $mod+a                  focus parent
+bindsym $mod+Shift+a            focus child
+
+# ==============================================================================
+# 3. LAYOUT & SPLITS
+# ==============================================================================
+bindsym $mod+w                  layout tabbed
+bindsym $mod+e                  layout toggle split
+bindsym $mod+f                  fullscreen
+bindsym $mod+Shift+space        floating toggle
+bindsym $mod+space              focus mode_toggle
+bindsym $mod+t                  border toggle
+
+# Chia nhánh (Dùng ký tự trực quan hoặc phím đơn)
+bindsym $mod+b                  splith
+bindsym $mod+v                  splitv
+
+# ==============================================================================
+# 4. WORKSPACES (1 - 10)
+# ==============================================================================
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+0 workspace number 10
+
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+bindsym $mod+Shift+0 move container to workspace number 10
+
+bindsym $mod+Next  workspace next
+bindsym $mod+Prior workspace prev
+
+# ==============================================================================
+# 5. RESIZE MODE (Tối ưu cho cả Tiling và Floating)
+# ==============================================================================
+mode "resize" {
+    bindsym $left   resize shrink width 10 ppt
+    bindsym $down   resize grow height 10 ppt
+    bindsym $up     resize shrink height 10 ppt
+    bindsym $right  resize grow width 10 ppt
+
+    bindsym Left    resize shrink width 20 px
+    bindsym Down    resize grow height 20 px
+    bindsym Up      resize shrink height 20 px
+    bindsym Right   resize grow width 20 px
+
+    bindsym Return  mode "default"
+    bindsym Escape  mode "default"
+}
+bindsym $mod+r mode "resize"
+
+# ==============================================================================
+# 6. SCRATCHPAD (Tổng quát & Định hướng Target)
+# ==============================================================================
+# Scratchpad thông thường
+bindsym $mod+Shift+minus        floating enable, resize set 1100 700, move position center, move scratchpad
+bindsym $mod+minus              scratchpad show
+
+# Targeted Scratchpads (Quake Dropdown Style)
+bindsym Mod1+t exec swaymsg '[app_id="sp-term"] scratchpad show' || foot --app-id=sp-term
+bindsym Mod1+m exec swaymsg '[app_id="sp-music"] scratchpad show' || foot --app-id=sp-music -e cmus
+bindsym Mod1+e exec swaymsg '[app_id="sp-yazi"] scratchpad show' || foot --app-id=sp-yazi -e yazi
+bindsym Mod1+w exec swaymsg '[app_id="sp-wifi"] scratchpad show' || foot --app-id=sp-wifi -e nmtui
+
+# ==============================================================================
+# 7. APPS, UTILITIES & MEDIA
+# ==============================================================================
+bindsym $mod+o                  exec 'foot -e yazi'     # Mở Yazi Tiling thông thường
+bindsym $mod+Shift+b            exec brave-browser --password-store=basic
+bindsym $mod+g                  exec brave-browser --password-store=basic --profile-directory=Default --app-id=comeanejmchffgbbjpiibemecndpiijh
+bindsym $mod+c                  exec cliphist list | rofi -dmenu -p "Clipboard:" | cliphist decode | wl-copy
+
+# Screenshot
+bindsym Print                   exec 'grim -g "$(slurp)" - | tee ~/Pictures/screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy'
+bindsym $mod+Shift+s            exec 'grim -g "$(slurp)" - | tee ~/Pictures/screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy'
+
+# Hardware & System Info
+bindsym Insert                  exec ~/.local/bin/sys-status.sh
+bindsym Mod1+p                  exec ~/scripts/toggle-theme.sh
+bindsym $mod+p                  output eDP-1 toggle
+bindsym $mod+Mod1+w             exec sudo modprobe -r iwlmvm && sudo modprobe -r iwlwifi && sleep 1 && sudo modprobe iwlwifi && notify-send "Wi-Fi AX201 rebooted"
+
+# Audio & Light Controls
+bindsym --locked XF86AudioMute          exec ~/.local/bin/osd.sh vol mute
+bindsym --locked Mod1+1                 exec ~/.local/bin/osd.sh vol mute
+
+bindsym --locked XF86AudioLowerVolume   exec ~/.local/bin/osd.sh vol 5%-
+bindsym --locked Mod1+2                 exec ~/.local/bin/osd.sh vol 5%-
+
+bindsym --locked XF86AudioRaiseVolume   exec ~/.local/bin/osd.sh vol 5%+
+bindsym --locked Mod1+3                 exec ~/.local/bin/osd.sh vol 5%+
+
+# Độ sáng màn hình
+bindsym --locked XF86MonBrightnessDown  exec ~/.local/bin/osd.sh light 5%-
+bindsym --locked Mod1+4                 exec ~/.local/bin/osd.sh light 5%-
+
+bindsym --locked XF86MonBrightnessUp    exec ~/.local/bin/osd.sh light +5%
+bindsym --locked Mod1+5                 exec ~/.local/bin/osd.sh light +5%
+
+
+=== FILE: 04-rules.conf ===
+workspace_layout tabbed
+floating_modifier $mod normal
+
+for_window [app_id="sp-.*"] floating enable, border pixel 2, resize set width 1100 px height 700 px, move position center, move scratchpad, scratchpad show
+
+# for_window [app_id="(?i)waydroid"] floating enable, border none, resize set 810 1080, move position center
+for_window [app_id="(?i)waydroid"] floating enable, border none, resize set width 810 px height 1080 px, move position center
+
+
+=== FILE: 05-appearance.conf ===
+font pango:JetBrainsMono Nerd Font Semi-Bold 10
+
+title_align center
+titlebar_border_thickness 0
+titlebar_padding 50 0
+
+# Màu sắc cửa sổ
+# client.<class>         <Viền_Tab>  <Nền_Tab>   <Màu_Chữ>   <Vạch_Báo>  <Viền_Khung>
+client.focused          #505a60     #2b3339     #ffffff     #d9d9d9     #2b3339
+client.focused_inactive #1e2326     #1e2326     #859289     #1e2326     #1e2326
+client.unfocused        #14181a     #14181a     #5c676d     #14181a     #14181a
+client.urgent           #e67e80     #e67e80     #14181a     #e67e80     #e67e80
+
+default_border none
+smart_borders on
+
+
+=== FILE: 06-bar.conf ===
+bar {
+    swaybar_command waybar
+}
+
+# Reload waybar shortcut
+# bindsym Insert exec killall -SIGUSR1 waybar
+
+
+=== FILE: 99-autostart.conf ===
+exec sleep 1 && gammastep
+exec nm-applet
+exec blueman-applet
+exec mako
+exec /usr/bin/gnome-keyring-daemon --start --components=secrets
+exec lxpolkit
+exec fcitx5 -d
+exec wl-paste --watch cliphist store
+exec udiskie
+
+# Khai báo Bitwarden SSH Agent cho Sway và Systemd
+set $SSH_AUTH_SOCK ~/.bitwarden-ssh-agent.sock
+exec dbus-update-activation-environment --systemd SSH_AUTH_SOCK=$SSH_AUTH_SOCK
+
+# exec swayidle -w \
+#     timeout 10 'if pgrep -x swaylock; then swaymsg "output * dpms off"; fi' \
+#     resume 'swaymsg "output * dpms on"' \
+#     before-sleep 'loginctl lock-session' \
+#     lock 'swaylock'
+
+exec swayidle -w \
+    timeout 10 'if pgrep -x swaylock; then swaymsg "output * dpms off"; fi' \
+    resume 'swaymsg "output * dpms on"' \
+    lock 'swaylock' \
+    before-sleep 'swaylock'
+
+
