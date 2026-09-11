@@ -1,72 +1,44 @@
-[
-    // BAR 1: Dành cho màn hình rời MSI (HDMI-A-1)
-    {
-        "output": "HDMI-A-1",
-        "name": "msi-bar",
-        "layer": "top",
-        "position": "right",
-        "mode": "dock",
-        "width": 50,
-        "modules-left": ["sway/workspaces"],
-        "modules-center": ["clock"],
-        "modules-right": ["bluetooth", "pulseaudio", "backlight", "network", "battery"],
+{
+    "output": ["HDMI-A-1", "eDP-1"],
+    "layer": "top",
+    "position": "right",
+    "mode": "dock",
+    "width": 52,
+    "modules-left": ["sway/workspaces"],
+    "modules-center": ["clock"],
+    "modules-right": ["bluetooth", "pulseaudio", "backlight", "network", "battery"],
 
-        // --- Cấu hình Modules ---
-        "clock": {
-            "format": "󱑂\n{:%H\n%M\n──\n%d\n%m}",
-            "tooltip": false,
-            "interval": 60
-        },
-        "backlight": {
-            "format": "{icon}\n{percent}",
-            "format-icons": ["󰃞", "󰃟", "󰃠"]
-        },
-        "network": {
-            "format-wifi": "   ",
-            "format-ethernet": "󰈀",
-            "format-disconnected": " !",
-            "tooltip-format": "{essid} | {ipaddr}",
-            "on-click": "foot -e nmtui"
-        },
-        "pulseaudio": {
-            "format": "{icon}\n{volume}",
-            "format-icons": { "default": ["󰝚"] },
-            "on-click": "pavucontrol"
-        },
-        "battery": {
-            "states": { "warning": 30, "critical": 15 },
-            "format": "{icon}\n{capacity}",
-            "format-charging": "󱐋\n{capacity}",
-            "format-icons": [""]
-        },
-        "bluetooth": {
-            "format": "\ni",
-            "format-disabled": "\nx",
-            "format-connected": "\n{device_battery_percentage}",
-            "on-click": "blueman-manager"
-        }
+    "clock": {
+        "format": "󱑂\n{:%H\n%M\n──\n%d\n%m}",
+        "tooltip": false,
+        "interval": 60
     },
-
-    // BAR 2: Dành cho màn hình Laptop (eDP-1)
-    {
-        "output": "eDP-1",
-        "name": "laptop-bar",
-        "layer": "top",
-        "position": "right",
-        "mode": "dock",
-        "width": 50,
-        "modules-left": ["sway/workspaces"],
-        "modules-center": ["clock"], 
-        "modules-right": ["bluetooth", "pulseaudio", "backlight", "network", "battery"],
-
-        "clock": {
-            "format": "󱑂\n{:%H\n%M\n──\n%d\n%m}",
-            "interval": 60
-        },
-        "backlight": { "format": "{icon}\n{percent}", "format-icons": ["󰃞", "󰃟", "󰃠"] },
-        "network": { "format-wifi": "   ", "format-disconnected": " !", "on-click": "foot -e nmtui"},
-        "pulseaudio": { "format": "{icon}\n{volume}", "format-icons": { "default": ["󰝚"] } },
-        "battery": { "format": "{icon}\n{capacity}", "format-charging": "󱐋\n{capacity}", "format-icons": [""] },
-        "bluetooth": { "format": "", "on-click": "blueman-manager" }
+    "backlight": {
+        "format": "{icon}\n{percent}",
+        "format-icons": ["󰃞", "󰃟", "󰃠"]
+    },
+    "network": {
+        "format-wifi": " ",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "!",
+        "tooltip-format": "{essid} | {ipaddr}",
+        "on-click": "foot --app-id=floating_popup -e nmtui"
+    },
+    "pulseaudio": {
+        "format": "{icon}\n{volume}",
+        "format-icons": { "default": ["󰝚"] },
+        "on-click": "pavucontrol"
+    },
+    "battery": {
+        "states": { "warning": 30, "critical": 15 },
+        "format": "{icon}\n{capacity}",
+        "format-charging": "󱐋\n{capacity}",
+        "format-icons": [""]
+    },
+    "bluetooth": {
+        "format": "\n i",
+        "format-disabled": "\nx",
+        "format-connected": "\n{device_battery_percentage}",
+        "on-click": "blueman-manager"
     }
-]
+}

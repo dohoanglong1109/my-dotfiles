@@ -1,25 +1,22 @@
 * {
-    font-family: "JetBrainsMono Nerd Font";
+    font-family: "Inter", "JetBrainsMono Nerd Font"; 
     font-weight: 800;
-    font-size: 18px;
+    font-size: 17px;
     color: white;
+    font-feature-settings: "tnum";
 }
 
 window#waybar {
     background-color: transparent;
-    /* background-color: #000000; */
     border-left: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .module {
     background-color: rgba(255, 255, 255, 0.1);
     border-radius: 10px;
-    margin: 4px 1px 4px 8px;
+    margin: 4px 6px 4px 6px;
     padding: 6px 0px;
-    letter-spacing: -1px;
-}
-
-#workspaces {
+    /* letter-spacing: -1px; */
 }
 
 #workspaces button {
@@ -31,5 +28,67 @@ window#waybar {
 #workspaces button.focused {
     color: #ffffff;
     background-color: rgba(255, 255, 255, 0.2); 
-    border-left: 3px solid #d9d9d9; /* Vạch xanh chỉ thị bạn đang ở đây */
+    border-left: 3px solid #d9d9d9;
 }
+
+/* * { */
+/*     font-family: "JetBrainsMono Nerd Font", "Inter";  */
+/*     font-weight: 800; */
+/*     font-size: 16px; */
+/*     font-feature-settings: "tnum"; */
+/*     border: none; */
+/*     border-radius: 0; */
+/*     min-height: 0; */
+/* } */
+/**/
+/* window#waybar { */
+/*     background-color: transparent; */
+/*     border-left: 1px solid rgba(255, 255, 255, 0.12); */
+/* } */
+/**/
+/* .module,  */
+/* #workspaces button { */
+/*     background-color: rgba(255, 255, 255, 0.08); */
+/*     color: #f8f9fa; */
+/*     border: 1px solid rgba(255, 255, 255, 0.15); */
+/*     border-radius: 10px; */
+/**/
+/*     margin: 5px 6px; */
+/*     min-width: 36px; */
+/*     min-height: 36px; */
+/*     padding: 0; */
+/**/
+/*     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35); */
+/*     transition: all 0.2s ease-in-out; */
+/* } */
+/**/
+/* .module:hover, */
+/* #workspaces button:hover { */
+/*     background-color: rgba(255, 255, 255, 0.18); */
+/*     border-color: rgba(255, 255, 255, 0.35); */
+/*     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45); */
+/* } */
+/**/
+/* #workspaces { */
+/*     background-color: transparent; */
+/*     border: none; */
+/*     padding: 0; */
+/*     margin: 0; */
+/* } */
+/**/
+/* #workspaces button.focused { */
+/*     background-color: rgba(255, 255, 255, 0.25); */
+/*     border: 1px solid #ffffff; */
+/*     color: #ffffff; */
+/*     box-shadow: 0 0 10px rgba(255, 255, 255, 0.25); */
+/* } */
+/**/
+/* #workspaces button.urgent { */
+/*     background-color: rgba(235, 77, 75, 0.6); */
+/*     border: 1px solid #eb4d4b; */
+/* } */
+/**/
+/* #clock { */
+/*     font-size: 13px; */
+/*     font-weight: 700; */
+/* } */
