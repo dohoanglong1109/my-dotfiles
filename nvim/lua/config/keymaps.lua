@@ -9,7 +9,7 @@ vim.keymap.set("n", "x", '"_x')
 vim.keymap.set("x", "p", '"_dP')
 
 -- 3. Chỉ copy ra Clipboard hệ thống (Wayland) khi CHỦ ĐỘNG bấm <Space> + y
-vim.keymap.set({ "n", "v" }, "<leader>y", '"+y', { desc = "Copy ra clipboard hệ thống" })
+vim.keymap.set({ "n", "v" }, "<leader>y", '"+y', { desc = "Copy to System Clipboard" })
 
 -- 4. Dán từ Clipboard hệ thống vào Neovim khi bấm <Space> + p
-vim.keymap.set("n", "<leader>p", '"+p', { desc = "Paste từ clipboard hệ thống" })
+vim.keymap.set("n", "<leader>p", '"+p', { desc = "Paste from System Clipboard" })

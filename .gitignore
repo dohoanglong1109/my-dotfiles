@@ -4,12 +4,32 @@
 # 2. NHƯNG đừng bỏ qua file .gitignore này
 !.gitignore
 
-# 3. NHƯNG đừng bỏ qua các thư mục cụ thể sau
+# 3. WHITELIST CÁC THƯ MỤC CẤU HÌNH CỐT LÕI
+# Terminal & Shell
+!foot/
+!starship.toml
+!zsh/
+
+# Quản lý file & Editor
+!nvim/
+!yazi/
+!lazygit/
+
+# Giao diện Sway Desktop
 !sway/
 !waybar/
-!foot/
-!yazi/
-!nvim/
+!fuzzel/
 
-# 4. Nếu bạn muốn giữ cấu hình mamba (thường nằm ở ngoài nhưng đề phòng)
+# Tool phụ trợ (nếu có tùy biến)
+!mpv/
+!zathura/
 !environment.yml
+
+# 4. Blacklist file rác
+# Symlink hình nền tự sinh từ script
+sway/current_*
+
+# File swap, log và file tạm thời
+*~
+*.log
+*.tmp

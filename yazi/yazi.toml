@@ -38,3 +38,4 @@ prepend_rules = [
     { name = "*.jpg", use = "image" },
     { name = "*.jpeg", use = "image" }
 ]
+

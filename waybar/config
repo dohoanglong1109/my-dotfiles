@@ -9,7 +9,9 @@
     "modules-right": ["bluetooth", "pulseaudio", "backlight", "network", "battery"],
 
     "clock": {
-        "format": "󱑂\n{:%H\n%M\n──\n%d\n%m}",
+        "format": "{:%H\n%M\n──\n%d\n%m}",
+        "justify": "center",
+        "align": 0.5,
         "tooltip": false,
         "interval": 60
     },
@@ -36,9 +38,11 @@
         "format-icons": [""]
     },
     "bluetooth": {
-        "format": "\n i",
+        "format": "\ni",
         "format-disabled": "\nx",
         "format-connected": "\n{device_battery_percentage}",
-        "on-click": "blueman-manager"
+        "on-click": "blueman-manager",
+        "justify": "center",
+        "align": 0.5
     }
 }

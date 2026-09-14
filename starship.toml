@@ -1,0 +1,67 @@
+
+# Bật khoảng trắng giữa các lệnh
+add_newline = true
+
+# GIỚI HẠN HIỆU NĂNG: Ép Starship ngừng quét sâu nếu hệ thống phản hồi chậm hơn 10ms
+scan_timeout = 100
+
+# Cấu trúc form chuẩn 2 dòng của bạn: Dòng 1 hiện thông tin, Dòng 2 hiện dấu lệnh ❯
+format = """
+$status\
+$directory\
+$git_branch\
+$git_status\
+$pixi\
+$cmd_duration\
+$line_break\
+$character"""
+
+# 1. Trạng thái lệnh trước đó (Tích xanh / Dấu X đỏ)
+[status]
+disabled = false
+success_symbol = "[✔](bold green) "
+symbol = "[✘](bold red) "
+format = "$symbol"
+
+# 2. Thư mục (Màu xanh nước biển, tối giản ký tự)
+[directory]
+style = "bold blue"
+format = "[$path]($style) "
+truncation_length = 3
+truncate_to_repo = true
+
+# 3. Nhánh Git
+[git_branch]
+symbol = " "
+style = "bold yellow"
+# format = " [\\($symbol$branch]($style)"
+format = ' [\($symbol$branch]($style)'
+
+# Trạng thái Git (Gom chung dòng với nhánh)
+[git_status]
+style = "bold yellow"
+ignore_submodules = true
+# format = "[[ $all_status$ahead_behind]($style)\\)]($style)"
+format = '[[ $all_status$ahead_behind]($style)\)]($style)'
+untracked = "[?](bold red)"
+modified = "[!](bold red)"
+staged = "[+](bold green)"
+
+# 4. MODULE PIXI NATIVE (Đã gỡ bỏ ký tự hộp 📦, hiện inline màu hồng tím cực sạch)
+[pixi]
+disabled = false
+symbol = ""
+style = "bold magenta"
+# format = "[\\($environment\\)]($style) "
+format = '[\($environment\)]($style) '
+
+# 5. Thời gian chạy lệnh (Chỉ hiện nếu > 2s, màu xám chìm)
+[cmd_duration]
+min_time = 2000
+style = "fg:242"
+format = "[$duration]($style) "
+
+# 6. Ký tự nhập lệnh (Nằm ở dòng dưới, luôn thẳng hàng)
+[character]
+success_symbol = "[❯](bold cyan)"
+error_symbol = "[❯](bold red)"
