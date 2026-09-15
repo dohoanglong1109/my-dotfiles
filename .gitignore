@@ -26,10 +26,10 @@
 !environment.yml
 
 # 4. Blacklist file rác
-# Symlink hình nền tự sinh từ script
 sway/current_*
+zsh/.zsh_history
+zsh/.zcompdump
 
-# File swap, log và file tạm thời
 *~
 *.log
 *.tmp
