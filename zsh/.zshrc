@@ -50,13 +50,13 @@ on() {
     if [ -d "$env_path" ]; then
         [ -n "$PIXI_ENVIRONMENT_NAME" ] && pixioff
 
-        echo "🐍 [Pixi] Đang nạp môi trường: $env_name"
+        echo "[Pixi] Đang nạp môi trường: $env_name"
         export PIXI_OLD_PATH="$PATH"
         export PATH="$env_path/bin:$PATH"
         export PIXI_ENVIRONMENT_NAME="$env_name"
         export CONDA_PREFIX="$env_path"
     else
-        echo "❌ Không tìm thấy môi trường '$env_name' tại hệ thống!"
+        echo "Không tìm thấy môi trường '$env_name' tại hệ thống!"
     fi
 }
 
@@ -64,9 +64,9 @@ pixioff() {
     if [ -n "$PIXI_OLD_PATH" ]; then
         export PATH="$PIXI_OLD_PATH"
         unset PIXI_OLD_PATH PIXI_ENVIRONMENT_NAME CONDA_PREFIX
-        echo "♻️ Đã hủy nạp môi trường Pixi, hệ thống sạch!"
+        echo "Đã hủy nạp môi trường Pixi, hệ thống sạch!"
     else
-        echo "❌ Không có môi trường Pixi nào đang nạp trực tiếp."
+        echo "Không có môi trường Pixi nào đang nạp trực tiếp."
     fi
 }
 
@@ -94,7 +94,7 @@ alias lg='lazygit'
 # Cấu hình & Clipboard
 alias ccb='cliphist wipe'
 alias ez='$EDITOR "${ZDOTDIR:-$HOME}/.zshrc"'
-alias src='source "${ZDOTDIR:-$HOME}/.zshrc" && echo "🚀 .zshrc reloaded!"'
+alias src='source "${ZDOTDIR:-$HOME}/.zshrc" && echo " .zshrc reloaded!"'
 
 # Điều hướng tắt (Đã chuẩn hóa snake_case / dev)
 alias cdsj='cd ~/dev/projects/DS_Spiral_Journey/'
@@ -106,7 +106,7 @@ alias cdsa='cd ~/dev/learning/programming/dsa/python/'
 alias mc='cd ~/Games/minecraft-engine/Minecraft && _JAVA_AWT_WM_NONREPARENTING=1 ./jdk-21.0.11+10/bin/java -jar SKlauncher-3.2.18.jar'
 alias wdon='waydroid session start'
 alias wdoff='waydroid session stop && sudo waydroid container stop'
-alias wd='waydroid-toggle' # Gọi trực tiếp từ PATH, không gán cứng đường dẫn
+alias wd='waydroid-toggle'
 
 alias zzz="systemctl suspend"
 alias rb="systemctl reboot"
