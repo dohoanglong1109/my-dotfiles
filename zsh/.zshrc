@@ -94,7 +94,7 @@ alias lg='lazygit'
 # Cấu hình & Clipboard
 alias ccb='cliphist wipe'
 alias ez='$EDITOR "${ZDOTDIR:-$HOME}/.zshrc"'
-alias src='source "${ZDOTDIR:-$HOME}/.zshrc" && echo " .zshrc reloaded!"'
+alias src='source "${ZDOTDIR:-$HOME}/.zshrc" && echo ".zshrc reloaded!"'
 
 # Điều hướng tắt (Đã chuẩn hóa snake_case / dev)
 alias cdsj='cd ~/dev/projects/DS_Spiral_Journey/'
@@ -112,6 +112,10 @@ alias zzz="systemctl suspend"
 alias rb="systemctl reboot"
 alias poff="systemctl poweroff"
 
+# PostgreSQL & Infra
+alias cpg='cd ~/dev/infrastructure/postgres/'
+alias pg='psql'
+alias pgc='pgcli'
 #alias_end
 
 # ==============================================================================

@@ -53,3 +53,16 @@ export JUPYTER_CONFIG_DIR="$HOME/.config/jupyter"
 
 # Chuyển lịch sử Python tương tác vào thư mục .cache (Python 3.13+)
 export PYTHON_HISTORY="$HOME/.cache/python_history"
+
+# Ép PostgreSQL CLI (psql / libpq) tuân thủ chuẩn XDG
+export PSQLRC="$XDG_CONFIG_HOME/pg/psqlrc"
+export PSQL_HISTORY="$XDG_STATE_HOME/pg/psql_history"
+export PGPASSFILE="$XDG_CONFIG_HOME/pg/pgpass"
+export PGSERVICEFILE="$XDG_CONFIG_HOME/pg/pg_service.conf"
+
+# Thông số kết nối mặc định tới container pg_senior_ds
+export PGHOST="127.0.0.1"
+export PGPORT="5432"
+export PGUSER="dhlong"
+export PGPASSWORD="postgres"
+export PGDATABASE="sandbox"

@@ -1,40 +1,120 @@
+/* Bảng màu thống nhất ở đầu file */
+@define-color accent-blue  #89b4fa;
+@define-color accent-teal  #94e2d5;
+@define-color bat-critical #f38ba8; /* Đỏ san hô */
+@define-color bat-warning  #f9e2af; /* Vàng ấm */
+@define-color bat-good     #a6e3a1; /* Xanh lá */
+@define-color bat-charging #89b4fa; /* Xanh dương */
+@define-color text-muted   rgba(255, 255, 255, 0.35);
+
 * {
-    font-family: "Inter", "JetBrainsMono Nerd Font"; 
+    font-family: "Inter", "Phosphor-Fill", "JetBrainsMono Nerd Font"; 
     font-weight: 800;
     font-size: 17px;
-    color: white;
     font-feature-settings: "tnum";
 }
 
 window#waybar {
-    background-color: transparent;
+    color: white;
+    background-color: rgba(16, 18, 22, 0.7);
     border-left: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .module {
     background-color: rgba(255, 255, 255, 0.2);
     border-radius: 10px;
-    margin: 4px 6px 4px 6px;
+    margin: 4px 4px 4px 6px;
     padding: 8px 0px;
+    transition: color 0.25s ease, background-color 0.25s ease;
 }
 
 .module:hover {
     background-color: rgba(255, 255, 255, 0.35);
 }
 
+/* Workspaces */
 #workspaces button {
     padding: 10px 0px;
     margin: 4px 6px;
     border-radius: 8px;
     background: transparent;
+    color: rgba(255, 255, 255, 0.6);
 }
 
 #workspaces button.focused {
     color: #ffffff;
     background-color: rgba(255, 255, 255, 0.2); 
-    border-left: 3px solid #d9d9d9;
+    border-left: 3px solid @accent-blue;
 }
 
-#workspaces button:hover {
-    background-color: rgba(255, 255, 255, 0.4);
+#workspaces button.urgent {
+    color: @bat-critical;
+    background-color: rgba(243, 139, 168, 0.25);
+}
+
+/* #workspaces button:hover { */
+/*     background-color: rgba(255, 255, 255, 0.4); */
+/* } */
+
+/* Bluetooth */
+#bluetooth.disabled {
+    color: @text-muted;
+}
+
+#bluetooth.connected {
+    color: @accent-blue;
+}
+
+/* Âm thanh */
+#pulseaudio.muted {
+    color: @text-muted;
+}
+
+/* Độ sáng */
+#backlight {
+    color: @bat-warning;
+}
+
+/* Mạng */
+#network.wifi,
+#network.ethernet {
+    color: @accent-teal;
+    /* font-size: 22px; */
+}
+
+#network.disconnected {
+    color: @bat-critical;
+}
+
+/* Pin */
+#battery {
+    color: @bat-good;
+}
+
+#battery.good {
+    color: @bat-good;
+}
+
+#battery.warning {
+    color: @bat-warning;
+}
+
+#battery.critical:not(.charging) {
+    color: @bat-critical;
+    animation: blink 1.5s steps(2, start) infinite;
+}
+
+#battery.charging {
+    color: @bat-charging;
+}
+
+#battery.plugged,
+#battery.full {
+    color: @bat-good;
+}
+
+@keyframes blink {
+    to {
+        opacity: 0.4;
+    }
 }

@@ -15,11 +15,20 @@ image = [
     { run = 'imv "$@"', orphan = true, for = "unix", desc = "IMV Image Viewer" }
 ]
 
+# ── THÊM CẤU HÌNH BRAVE VÀO ĐÂY ───────────────────────────────────────────────
+web = [
+    { run = 'brave-browser "$@"', orphan = true, for = "unix", desc = "Brave Browser" }
+]
+
 # ==============================================================================
 # OPEN RULES PREPEND (CÀI ĐẶT LUẬT ƯU TIÊN KHI ẤN ENTER)
 # ==============================================================================
 [open]
 prepend_rules = [
+    # 0. File web / HTML (Đặt lên đầu để ưu tiên hơn rule text/*)
+    { name = "*.html", use = [ "web", "edit" ] },
+    { mime = "text/html", use = [ "web", "edit" ] },
+
     # 1. Toàn bộ các file văn bản và file code (Sửa từ url thành name)
     { mime = "text/*", use = "edit" },
     { name = "*.json", use = "edit" },
@@ -38,4 +47,3 @@ prepend_rules = [
     { name = "*.jpg", use = "image" },
     { name = "*.jpeg", use = "image" }
 ]
-

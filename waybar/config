@@ -3,7 +3,7 @@
     "layer": "top",
     "position": "right",
     "mode": "dock",
-    "width": 52,
+    "width": 53,
     "modules-left": ["sway/workspaces"],
     "modules-center": ["clock"],
     "modules-right": ["bluetooth", "pulseaudio", "backlight", "network", "battery"],
@@ -17,30 +17,53 @@
     },
     "backlight": {
         "format": "{icon}\n{percent}",
-        "format-icons": ["󰃞", "󰃟", "󰃠"]
+        "format-icons": ["\ue5b6", "\ue474", "\ue472"],
+        "justify": "center",
+        "align": 0.5
     },
     "network": {
-        "format-wifi": " ",
-        "format-ethernet": "󰈀",
-        "format-disconnected": "!",
+        "format-wifi": "\ue4ea",
+        "format-ethernet": "\uedde",
+        "format-disconnected": "\ue4f2",
         "tooltip-format": "{essid} | {ipaddr}",
-        "on-click": "foot --app-id=floating_popup -e nmtui"
+        "on-click": "foot --app-id=floating_popup -e nmtui",
+        "align": 0.5
     },
     "pulseaudio": {
         "format": "{icon}\n{volume}",
-        "format-icons": { "default": ["󰝚"] },
-        "on-click": "pavucontrol"
+        "format-muted": "\ue45c\nM",
+        "format-icons": {
+            "default": ["\ue44e", "\ue44c", "\ue44a"]
+        },
+        "justify": "center",
+        "align": 0.5,
+        "on-click": "pavucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
     },
     "battery": {
-        "states": { "warning": 30, "critical": 15 },
+        "interval": 10,
+        "states": {
+            "critical": 20,
+            "warning": 55,
+            "good": 100
+        },
         "format": "{icon}\n{capacity}",
-        "format-charging": "󱐋\n{capacity}",
-        "format-icons": [""]
+        "format-charging": "\ue2de\n{capacity}",
+        "format-plugged": "\ueb5c\n{capacity}",
+        "format-full": "\ue0c0\n{capacity}",
+        "format-icons": [
+            "\ue0be", "\ue0c4", "\ue0c6", "\ue0c2", "\ue0c0"
+        ],
+        "justify": "center",
+        "align": 0.5,
+        "tooltip-format": "{timeTo} | Công suất: {power:.1f}W"
     },
     "bluetooth": {
-        "format": "\ni",
-        "format-disabled": "\nx",
-        "format-connected": "\n{device_battery_percentage}",
+        "format": "\ue0da\ni",
+        "format-disabled": "\ue0da\nx",
+        "format-connected": "\ue0dc\n{device_battery_percentage}",
+        "format-connected-battery": "\ue0dc\n{device_battery_percentage}",
+        "tooltip-format-connected": "{device_alias} ({device_battery_percentage}%)",
         "on-click": "blueman-manager",
         "justify": "center",
         "align": 0.5
