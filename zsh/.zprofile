@@ -1,4 +1,4 @@
-if [[ -z $DISPLAY && $(tty) == /dev/tty1 ]]; then
+if [[ -z $DISPLAY && -z $WAYLAND_DISPLAY && $(tty) == /dev/tty1 ]]; then
     echo "1) SWAY"
     echo "2) XFCE"
 

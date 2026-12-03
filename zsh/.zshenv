@@ -24,7 +24,7 @@ export READER='zathura'
 # ==============================================================================
 export VDPAU_DRIVER=va_gl
 export LIBVA_DRIVER_NAME=iHD
-export MOZ_ENABLE_WAYLAND=1
+# export MOZ_ENABLE_WAYLAND=1
 export ELECTRON_OZONE_PLATFORM_HINT=auto
 
 # ==============================================================================
@@ -64,5 +64,5 @@ export PGSERVICEFILE="$XDG_CONFIG_HOME/pg/pg_service.conf"
 export PGHOST="127.0.0.1"
 export PGPORT="5432"
 export PGUSER="dhlong"
-export PGPASSWORD="postgres"
+# export PGPASSWORD="postgres"
 export PGDATABASE="sandbox"

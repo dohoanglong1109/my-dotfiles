@@ -11,6 +11,7 @@ setopt HIST_FCNTL_LOCK      # Dùng POSIX fcntl lock tầng kernel thay vì lock
 HISTSIZE=10000
 SAVEHIST=10000
 HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history"
+[[ -d "${HISTFILE:h}" ]] || mkdir -p "${HISTFILE:h}"
 
 # ==============================================================================
 # 2. KHỞI ĐỘNG COMPINIT VỚI BYTECODE MMAP (.zwc)
@@ -21,6 +22,7 @@ zstyle ':completion:*' menu select
 autoload -Uz compinit
 
 zcompdump="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump-${ZSH_VERSION}"
+[[ -d "${zcompdump:h}" ]] || mkdir -p "${zcompdump:h}"
 
 if [[ ! -s "$zcompdump" || -n "$zcompdump"(#qN.mh+24) ]]; then
     compinit -d "$zcompdump"
@@ -36,7 +38,7 @@ compdef '_values "config targets" sw swm wb ws fz mk ft y v z ss fc gt' cf 2>/de
 # 3. QUẢN LÝ MÔI TRƯỜNG PIXI (NATIVE MUTATION)
 # ==============================================================================
 on() {
-    local env_base="$HOME/.config/pixi/shared_envs"
+    local env_base="${XDG_CONFIG_HOME:-$HOME/.config}/pixi/shared_envs"
     local env_name="${1:-ds_lab}"
 
     if [ "$env_name" = "list" ] || [ "$env_name" = "ls" ]; then
