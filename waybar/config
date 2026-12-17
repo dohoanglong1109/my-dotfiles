@@ -6,7 +6,13 @@
     "width": 53,
     "modules-left": ["sway/workspaces"],
     "modules-center": ["clock"],
-    "modules-right": ["bluetooth", "pulseaudio", "backlight", "network", "battery"],
+    "modules-right": [
+        "sway/mode",
+        "privacy",
+        "mpris",
+        "custom/notification",
+        "group/hardware"
+    ],
 
     "clock": {
         "format": "<span color='#ffffff'>{0:%H}</span>\n<span color='#bac2de'>{0:%M}</span>\n<span color='#585b70'>──</span>\n<span color='#ffffff'>{0:%d}</span>\n<span color='#bac2de'>{0:%m}</span>",
@@ -15,31 +21,77 @@
         "tooltip": false,
         "interval": 60
     },
-    "backlight": {
-        "format": "{icon}\n{percent}",
-        "format-icons": ["\ue5b6", "\ue474", "\ue472"],
-        "justify": "center",
-        "align": 0.5
+
+    "privacy": {
+        "orientation": "vertical",
+        "icon-spacing": 6,
+        "icon-size": 16,
+        "transition-duration": 150,
+        "modules": [
+            { "type": "screenshare", "tooltip": true },
+            { "type": "audio-in", "tooltip": true }
+        ]
     },
-    "network": {
-        "format-wifi": "\ue4ea",
-        "format-ethernet": "\uedde",
-        "format-disconnected": "\ue4f2",
-        "tooltip-format": "{essid} | {ipaddr}",
-        "on-click": "foot --app-id=floating_popup -e nmtui",
-        "align": 0.5
-    },
-    "pulseaudio": {
-        "format": "{icon}\n{volume}",
-        "format-muted": "\ue45c\nM",
-        "format-icons": {
-            "default": ["\ue44e", "\ue44c", "\ue44a"]
+
+    "mpris": {
+        "format": "{player_icon}",
+        "format-paused": "{status_icon}",
+        "format-stopped": "",
+        "tooltip": false,
+        "player-icons": {
+            "default": "\ue3d0",
+            "cmus": "\ue340",
+            "brave": "\ue0f6"
         },
+        "status-icons": {
+            "paused": "\ue3d0"
+        },
+        "on-click": "playerctl play-pause",
+        "on-click-right": "playerctl next",
+        "on-click-middle": "playerctl previous",
+        "on-scroll-up": "playerctl position 5+",
+        "on-scroll-down": "playerctl position 5-"
+    },
+
+    "custom/notification": {
+        "tooltip": true,
+        "format": "{icon}\n{0}",
+        "format-icons": {
+            "notification": "\ue5ea",
+            "none": "\ue0d0",
+            "dnd-notification": "\ue5ec",
+            "dnd-none": "\ue5ec",
+            "inhibited-notification": "\ue0d2",
+            "inhibited-none": "\ue0d2",
+            "dnd-inhibited-notification": "\ue0d2",
+            "dnd-inhibited-none": "\ue0d2"
+        },
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+        "exec": "swaync-client -swb",
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
         "justify": "center",
         "align": 0.5,
-        "on-click": "pavucontrol",
-        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+        "escape": true
     },
+
+    "group/hardware": {
+        "orientation": "vertical",
+        /*"drawer": {
+            "transition-duration": 250,
+            "children-class": "hw-child",
+            "transition-left-to-right": false
+        },*/
+        "modules": [
+            "bluetooth",
+            "pulseaudio",
+            "backlight",
+            "network",
+            "battery"
+        ]
+    },
+
     "battery": {
         "interval": 10,
         "states": {
@@ -58,13 +110,44 @@
         "align": 0.5,
         "tooltip-format": "{timeTo} | Công suất: {power:.1f}W"
     },
+
+    "network": {
+        "format-wifi": "\ue4ea",
+        "format-ethernet": "\uedde",
+        "format-disconnected": "\ue4f2",
+        "tooltip-format": "{essid} | {ipaddr}",
+        "on-click": "foot --app-id=floating_popup -e nmtui",
+        "align": 0.5
+    },
+
+    "backlight": {
+        "format": "{icon}\n{percent}",
+        "format-icons": ["\ue5b6", "\ue474", "\ue472"],
+        "smooth-scrolling-threshold": 3,
+        "justify": "center",
+        "align": 0.5
+    },
+
+    "pulseaudio": {
+        "format": "{icon}\n{volume}",
+        "format-muted": "\ue45c\nM",
+        "format-icons": {
+            "default": ["\ue44e", "\ue44c", "\ue44a"]
+        },
+        "smooth-scrolling-threshold": 3,
+        "justify": "center",
+        "align": 0.5,
+        "on-click": "pavucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    },
+
     "bluetooth": {
         "format": "\ue0da\ni",
         "format-disabled": "\ue0da\nx",
         "format-connected": "\ue0da\n{device_battery_percentage}",
         "format-connected-battery": "\ue0da\n{device_battery_percentage}",
         "tooltip-format-connected": "{device_alias} ({device_battery_percentage}%)",
-        "on-click": "blueman-manager",
+        "on-click": "foot --app-id=floating_popup -e bluetuith",
         "justify": "center",
         "align": 0.5
     }

@@ -16,7 +16,7 @@
 
 window#waybar {
     color: white;
-    background-color: rgba(16, 18, 22, 0.7);
+    background-color: rgba(16, 18, 22, 0.5);
     border-left: 1px solid rgba(255, 255, 255, 0.15);
 }
 
@@ -117,4 +117,100 @@ window#waybar {
     to {
         opacity: 0.4;
     }
+}
+
+#custom-notification {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+#custom-notification.notification,
+#custom-notification.inhibited-notification {
+    color: @bat-warning;
+}
+
+#custom-notification.dnd-notification,
+#custom-notification.dnd-none,
+#custom-notification.dnd-inhibited-notification,
+#custom-notification.dnd-inhibited-none {
+    color: @bat-critical;
+}
+
+/* Ẩn hoàn toàn ô module trên thanh dọc khi không có nhạc */
+#mpris {
+    background-color: transparent;
+    padding: 0;
+    margin: 0;
+    font-size: 0;
+}
+
+/* Chỉ vẽ ô bo góc đồng bộ với các module khác khi đang phát hoặc tạm dừng */
+#mpris.playing,
+#mpris.paused {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    margin: 4px 4px 4px 6px;
+    padding: 8px 0px;
+    font-size: 17px;
+    color: @accent-teal;
+}
+
+#mpris.paused {
+    color: @text-muted;
+}
+
+/* Privacy indicator (chỉ hiện khi dùng mic/share màn hình) */
+/* #privacy { */
+/*     background-color: rgba(243, 139, 168, 0.2); */
+/*     border-radius: 10px; */
+/*     margin: 4px 4px 4px 6px; */
+/*     padding: 8px 0px; */
+/*     color: @bat-critical; */
+/* } */
+#privacy {
+    background-color: rgba(243, 139, 168, 0.2);
+    border-radius: 10px;
+    margin: 4px 4px 4px 6px;
+    padding: 8px 13px;
+    color: @bat-critical;
+}
+
+/* MPRIS (ẩn 0px khi dừng, hiện ô khi play/pause) */
+#mpris {
+    background-color: transparent;
+    padding: 0;
+    margin: 0;
+    font-size: 0;
+}
+
+#mpris.playing,
+#mpris.paused {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    margin: 4px 4px 4px 6px;
+    padding: 8px 0px;
+    font-size: 17px;
+    color: @accent-teal;
+}
+
+#mpris.paused {
+    color: @text-muted;
+}
+
+#hardware {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    margin: 4px 4px 4px 6px;
+    padding: 4px 0px;
+}
+
+/* Bỏ nền xám lồng nhau của từng module bên trong group */
+#hardware .module {
+    background-color: transparent;
+    margin: 2px 0px;
+    padding: 6px 0px;
+    border-radius: 8px;
+}
+
+#hardware .module:hover {
+    background-color: rgba(255, 255, 255, 0.18);
 }
